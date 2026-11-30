@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <title>Reuniões internas | Hidros Consultoria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">
+  🌙 
+</button>
+    <a class="brand" href="#" onclick="goHome(); return false;">
+      <img
+  src="./LogoReduzida.png"
+  class="brand-symbol"
+  alt="Hidros"
+/>
+      <span>REUNIÕES INTERNAS <b>HIDROS</b></span>
+    </a>
+    <span class="topbar-label">CENTRAL DE REUNIÕES</span>
+  </header>
+
+  <main class="container">
+
+    <!-- TELA INICIAL -->
+    <section id="homeScreen" class="screen">
+      <section class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">HIDROS CONSULTORIA</span>
+          <h1>Reuniões Internas<br><span>Selecione a sua área.</span></h1>
+          <p>Crie sua reunião, e transforme suas metas em apresentações padrão Hidros!</p>
+          
+        </div>
+        <div class="hero-decoration">H</div>
+      </section>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">AMBIENTES DE TRABALHO</span>
+          <h2>Escolha sua área</h2>
+          <p>Acesse as reuniões e apresentações da sua equipe.</p>
+        </div>
+      </div>
+
+      <div id="areaGrid" class="area-grid"></div>
+    </section>
+
+    <!-- TELA DA ÁREA -->
+    <section id="areaScreen" class="screen hidden">
+      <button class="back-button" onclick="goHome()">← Voltar às áreas</button>
+
+      <div class="area-header">
+        <div>
+          <span class="eyebrow">ÁREA SELECIONADA</span>
+          <h1 id="areaTitle">Computação</h1>
+          <p>Organize as pautas e acompanhe as reuniões da equipe.</p>
+        </div>
+        <button class="primary-button" onclick="createMeeting()">+ Criar reunião</button>
+      </div>
+
+      <div class="list-heading">
+        <h2>Reuniões da área</h2>
+        <span id="meetingCount" class="muted"></span>
+      </div>
+
+      <div id="meetingList" class="meeting-grid"></div>
+    </section>
+
+    <!-- TELA DO EDITOR -->
+    <section id="editorScreen" class="screen hidden">
+      <button class="back-button" onclick="backToArea()">← Voltar às reuniões</button>
+
+      <div class="editor-header">
+        <div>
+          <span class="eyebrow">ESPAÇO DE ORGANIZAÇÃO</span>
+          <h1 id="editorHeading">Nova reunião</h1>
+          <p id="editorArea" class="muted"></p>
+        </div>
+        <button class="primary-button" onclick="saveMeeting()">Salvar reunião</button>
+      </div>
+
+      <section class="form-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Informações gerais</h2>
+            <p>Defina os dados principais da reunião.</p>
+          </div>
+        </div>
+
+        <div class="meeting-fields">
+          <label>
+            Nome da reunião
+            <input id="meetingName" type="text" placeholder="Ex.: Reunião semanal">
+          </label>
+
+          <label>
+            Data
+            <input id="meetingDate" type="date">
+          </label>
+        </div>
+      </section>
+
+      <div class="slides-heading">
+        <div>
+          <span class="eyebrow">CONSTRUÇÃO DA PAUTA</span>
+          <h2>Slides da apresentação</h2>
+          <p>Organize cada assunto como um slide independente.</p>
+        </div>
+        <button class="secondary-button" onclick="addSlide()">+ Adicionar slide</button>
+      </div>
+
+      <div id="slideEditorList" class="slide-editor-list"></div>
+
+      <div class="editor-bottom">
+        <button class="secondary-button" onclick="openPresentation()">▶️ Visualizar apresentação</button>
+        <button class="primary-button" onclick="saveMeeting()">Salvar reunião</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TELA DE APRESENTAÇÃO -->
+  <section id="presentationScreen" class="presentation hidden">
+    <header class="presentation-header">
+      <div class="presentation-brand">
+        <span class="brand-mark">H</span>
+        <span>HIDROS <b>CONSULTORIA</b></span>
+      </div>
+      <button class="presentation-exit" onclick="closePresentation()">✕ Encerrar</button>
+    </header>
+
+    <div class="presentation-main">
+      <div class="presentation-meta">
+        <span id="presentationArea"></span>
+        <span id="slideNumber"></span>
+      </div>
+
+     <div id="slideContent" class="slide-content image-bottom">
+
+  <div class="slide-text">
+    <h1 id="presentationTitle"></h1>
+
+<div id="presentationContent" class="presentation-content">
+  <p id="presentationDescription"></p>
+
+  <img id="presentationImage" class="presentation-image hidden" alt="Imagem do slide">
+</div>
+      <div id="presentationResponsible" class="presentation-responsible"></div>
+    </div>
+
+    <footer class="presentation-footer">
+      <button class="secondary-button" onclick="changeSlide(-1)">← Anterior</button>
+      <span id="presentationProgress"></span>
+      <button class="primary-button" onclick="changeSlide(1)">Próximo →</button>
+    </footer>
+  </section>
+
+  <footer class="site-footer">
+    <span>HIDROS CONSULTORIA</span>
+    <span>Reuniões Internas · 2026</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
